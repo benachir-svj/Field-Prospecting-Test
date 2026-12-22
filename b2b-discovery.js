@@ -8,8 +8,8 @@
   const IDB_STORE = 'datasets';
   const FLAGS_KEY = 'fp3-b2b-flags-v1';
   const MANIFEST_URL = './data/b2b_manifest.json';
-  const CASABLANCA_URL = './data/b2b_casablanca.json';
-  const REVIEW_URL = './data/b2b_review.json';
+  const CASABLANCA_URL = './b2b_casablanca.json';
+const REVIEW_URL = './b2b_review.json';
   const BBOX = { west: -7.75, south: 33.45, east: -7.45, north: 33.68 };
   const PAGE_SIZE = 40;
 
