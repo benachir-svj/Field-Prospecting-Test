@@ -1,0 +1,55 @@
+{
+  "schema_version": "3.0.0",
+  "dataset_version": "2026-12-22-v2.2.1-rc2-sanitized",
+  "overture_release": "2026-12-16.0",
+  "generated_at_utc": "2026-12-22T16:51:24.864811+00:00",
+  "bbox": {
+    "west": -7.75,
+    "south": 33.45,
+    "east": -7.45,
+    "north": 33.68
+  },
+  "random_seed": 20261222,
+  "counts": {
+    "total_raw_parquet": 29273,
+    "fiches_analysees": 29273,
+    "ecartees_par_motif": {
+      "id_manquant": 0,
+      "id_duplique": 0,
+      "nom_manquant": 0,
+      "gps_invalide": 0,
+      "gps_hors_bbox": 0
+    },
+    "retenus": 811,
+    "a_verifier": 557,
+    "exclus": 27905,
+    "concurrents_dans_review": 15,
+    "groupes_doublons_exacts": 45,
+    "groupes_doublons_suspects": 99
+  },
+  "files": {
+    "b2b_casablanca.json": {
+      "bytes": 1411899,
+      "sha256": "9b756e688471ade18721d39872778fb0305f41ab94b5a52351f5a5a9670d8c6b"
+    },
+    "b2b_review.json": {
+      "bytes": 945861,
+      "sha256": "c54edcc798f743ba4f816de4d2779cef7abd6aa450abbea63cb328c1dce630ca"
+    },
+    "rapport_comparatif_v2_2_vs_v2_2_1.json": {
+      "bytes": 3625,
+      "sha256": "6661f33116248820afb349d8eae70647ca606fc5cd0a20ac99ffeb4e769b98a9"
+    }
+  },
+  "licences_observees_sources": {
+    "CDLA-Permissive-2.0": 58047,
+    "Apache-2.0": 424,
+    "CC0-1.0": 250
+  },
+  "attributions": {
+    "theme": "places",
+    "notice": "Contains data from Overture Maps Foundation (release: 2026-12-16.0).",
+    "disclaimer": "Base de découverte B2B non certifiée. Un téléphone formaté valide n'est pas un téléphone vérifié. Les licences listées reflètent les métadonnées sources extraites et ne constituent pas une validation juridique."
+  },
+  "sanitization_note": "RC2 : suppression d'un motif email corrompu dans le champ postal_code de 8509149f-a874-453b-ba1d-95b0fe6e3b82 (b2b_review.json) ; SHA-256 recalculé."
+}

@@ -1,0 +1,25 @@
+(function(){
+ const host=location.hostname.toLowerCase();
+ if(!/(^|\.)(telecontact\.ma|kerix\.net|marocannuaire\.org)$/.test(host)){completion('Ouvre une page de Télécontact, Kerix ou Maroc Annuaire.');return}
+ const rows=[],seen=new Set();
+ function add(name,url,text){
+  name=(name||'').trim().split('\n')[0].split(' : ')[0].slice(0,120);
+  if(!name||rows.length>=25||seen.has(url)||!text)return;
+  seen.add(url);rows.push({name,url,text:text.slice(0,2400)});
+ }
+ const root=document.querySelector('main')||document.body;
+ const links=[...root.querySelectorAll('a[href]')].filter(a=>a.hostname===host&&a.offsetWidth&&/\/annonceur\/|\/entreprise[/-]|\/societe[/-]|\/fiche[/-]|fiche\.php|details?\.php/i.test(a.pathname)&&a.pathname!==location.pathname);
+ const title=document.querySelector('h1')?.innerText||document.title.split(' - ')[0];
+ if(!/\/annonceur\/|\/entreprise\/|fiche\.php|details?\.php/i.test(location.pathname+location.search)){
+ for(const a of links){
+  const box=a.closest('article,li,[itemtype*="Organization"],[itemtype*="LocalBusiness"],.card,tr')||a.parentElement;
+  if(box&&new Set(links.filter(l=>box.contains(l)).map(l=>l.href)).size===1)add(a.innerText||a.title,a.href,box.innerText);
+ }
+ }
+ if(!rows.length){
+ const text=window.getSelection()?.toString().trim()||root.innerText;
+ const i=text.indexOf(title.split(' : ')[0]);
+ add(title,location.href,i>=0?text.slice(i):text);
+ }
+ completion(JSON.stringify({fpDirectory:1,rows}));
+})();
